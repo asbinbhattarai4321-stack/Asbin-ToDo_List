@@ -1,0 +1,53 @@
+@baseUrl = http://localhost:5500
+@taskId = REPLACE_WITH_ID_FROM_CREATE_RESPONSE
+
+### Health check
+GET {{baseUrl}}/
+
+### Create a task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare assignment",
+  "description": "Complete the REST API project",
+  "isCompleted": false,
+  "dueDate": "2026-12-20T23:59:00.000Z"
+}
+
+### Read all tasks
+GET {{baseUrl}}/api/tasks
+
+### Read active tasks (not completed)
+GET {{baseUrl}}/api/tasks?status=active
+
+### Read completed tasks
+GET {{baseUrl}}/api/tasks?status=completed
+
+### Read incomplete tasks
+GET {{baseUrl}}/api/tasks?status=incomplete
+
+### Read one task (replace @taskId with the created task's id)
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Partially update a task
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### Replace a task (PUT requires a title; omitted fields use defaults)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Submit assignment",
+  "description": "Submit the completed project",
+  "isCompleted": false,
+  "dueDate": null
+}
+
+### Delete a task (returns 204 No Content)
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
